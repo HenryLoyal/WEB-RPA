@@ -1,0 +1,306 @@
+"Name": "cadunico",
+  "CreationDate": "2026-2-3",
+  "Commands": [
+    {
+      "Command": "csvRead",
+      "Target": "relatorio_familias_unipessoais_com_upload_csv.csv",
+      "Value": "",
+      "Description": ""
+    },
+    {
+      "Command": "store",
+      "Target": "3640",
+      "Value": "!CSVREADLINENUMBER",
+      "Description": ""
+    },
+    {
+      "Command": "store",
+      "Target": "true",
+      "Value": "!errorignore",
+      "Description": ""
+    },
+    {
+      "Command": "while",
+      "Target": "${!csvReadStatus} == \"OK\"",
+      "Value": "",
+      "Description": ""
+    },
+    {
+      "Command": "csvRead",
+      "Target": "relatorio_familias_unipessoais_com_upload_csv.csv",
+      "Value": "",
+      "Description": ""
+    },
+    {
+      "Command": "executeScript",
+      "Target": "return Math.floor(500 + Math.random()*658)",
+      "Value": "rand",
+      "Description": ""
+    },
+    {
+      "Command": "label",
+      "Target": "Start",
+      "Value": "",
+      "Description": ""
+    },
+    {
+      "Command": "label",
+      "Target": "Start2",
+      "Value": "",
+      "Description": ""
+    },
+    {
+      "Command": "verifyElementPresent",
+      "Target": "id=abrirBuscarFamilia",
+      "Value": "",
+      "Targets": [
+        "id=accountId",
+        "name=accountId",
+        "xpath=//*[@id=\"accountId\"]",
+        "xpath=//input[@id='accountId']",
+        "xpath=//input",
+        "css=#accountId"
+      ],
+      "Description": ""
+    },
+    {
+      "Command": "if",
+      "Target": "${!LASTCOMMANDOK} == true",
+      "Value": "",
+      "Description": ""
+    },
+    {
+      "Command": "store",
+      "Target": "15",
+      "Value": "!TIMEOUT_WAIT",
+      "Description": ""
+    },
+    {
+      "Command": "click",
+      "Target": "id=abrirBuscarFamilia",
+      "Value": "",
+      "Description": ""
+    },
+    {
+      "Command": "click",
+      "Target": "xpath=//div[2]/label",
+      "Value": "",
+      "Targets": [
+        "xpath=//*[@id=\"root\"]/main/div[3]/div[2]/div[2]/div/div/div/div/div/div[2]/label",
+        "xpath=//div[2]/label",
+        "css=#root > main > div:nth-child(4) > div.MuiGrid-root.MuiGrid-item > div:nth-child(2) > div > div > div.MuiGrid-root.MuiGrid-container.MuiGrid-spacing-xs-3 > div:nth-child(1) > div > div:nth-child(3) > label"
+      ],
+      "Description": ""
+    },
+    {
+      "Command": "XClick",
+      "Target": "830,510",
+      "Value": "",
+      "Description": ""
+    },
+    {
+      "Command": "XType",
+      "Target": "${!COL3}",
+      "Value": "",
+      "Description": ""
+    },
+    {
+      "Command": "csvRead",
+      "Target": "relatorio_familias_unipessoais_com_upload_csv.csv",
+      "Value": "",
+      "Description": ""
+    },
+    {
+      "Command": "click",
+      "Target": "id=buscarFamila",
+      "Value": "",
+      "Description": ""
+    },
+    {
+      "Command": "storeText",
+      "Target": "id=mostrarRendaPerCapita",
+      "Value": "renda",
+      "Description": ""
+    },
+    {
+      "Command": "XClick",
+      "Target": "${rand},210",
+      "Value": "",
+      "Description": ""
+    },
+    {
+      "Command": "executeScript",
+      "Target": "return Math.floor(500 + Math.random()*658)",
+      "Value": "rand",
+      "Description": ""
+    },
+    {
+      "Command": "comment",
+      "Target": "XClick // ${rand},210",
+      "Value": "",
+      "Description": ""
+    },
+    {
+      "Command": "executeScript",
+      "Target": "var n = parseFloat(\n  ${renda}.replace(/\\D/g,\"\")\n           .replace(/(\\d{2})$/,\".$1\")\n);\nreturn n <= 100;",
+      "Value": "isMenor",
+      "Description": ""
+    },
+    {
+      "Command": "if",
+      "Target": "${isMenor} == true",
+      "Value": "",
+      "Description": ""
+    },
+    {
+      "Command": "store",
+      "Target": "${!COL3}",
+      "Value": "!csvline",
+      "Description": ""
+    },
+    {
+      "Command": "csvSave",
+      "Target": "logCadunico.csv",
+      "Value": "",
+      "Description": ""
+    },
+    {
+      "Command": "XClick",
+      "Target": "${rand},210",
+      "Value": "",
+      "Description": ""
+    },
+    {
+      "Command": "end",
+      "Target": "",
+      "Value": "",
+      "Description": ""
+    },
+    {
+      "Command": "executeScript",
+      "Target": "return Number(${!csvReadLineNumber}) + 1",
+      "Value": "!csvReadLineNumber",
+      "Description": ""
+    },
+    {
+      "Command": "store",
+      "Target": "${!CSVREADLINENUMBER}",
+      "Value": "!csvline",
+      "Description": ""
+    },
+    {
+      "Command": "csvSave",
+      "Target": "lastLine.csv",
+      "Value": "",
+      "Description": ""
+    },
+    {
+      "Command": "gotoLabel",
+      "Target": "Start2",
+      "Value": "",
+      "Description": ""
+    },
+    {
+      "Command": "verifyElementPresent",
+      "Target": "id=accountId",
+      "Value": "",
+      "Targets": [
+        "id=accountId",
+        "name=accountId",
+        "xpath=//*[@id=\"accountId\"]",
+        "xpath=//input[@id='accountId']",
+        "xpath=//input",
+        "css=#accountId"
+      ],
+      "Description": ""
+    },
+    {
+      "Command": "elseif",
+      "Target": "${!LASTCOMMANDOK} == true",
+      "Value": "",
+      "Description": ""
+    },
+    {
+      "Command": "click",
+      "Target": "id=enter-account-id",
+      "Value": "",
+      "Targets": [
+        "id=enter-account-id",
+        "name=operation",
+        "xpath=//*[@id=\"enter-account-id\"]",
+        "xpath=//button[@id='enter-account-id']",
+        "xpath=//button",
+        "css=#enter-account-id"
+      ],
+      "Description": ""
+    },
+    {
+      "Command": "click",
+      "Target": "id=submit-button",
+      "Value": "",
+      "Targets": [
+        "id=submit-button",
+        "name=operation",
+        "xpath=//*[@id=\"submit-button\"]",
+        "xpath=//button[@id='submit-button']",
+        "xpath=//button[2]",
+        "css=#submit-button"
+      ],
+      "Description": ""
+    },
+    {
+      "Command": "open",
+      "Target": "https://cadunico.dataprev.gov.br/portal/#/mural",
+      "Value": "",
+      "Description": ""
+    },
+    {
+      "Command": "gotoLabel",
+      "Target": "Start",
+      "Value": "",
+      "Description": ""
+    },
+    {
+      "Command": "else",
+      "Target": "",
+      "Value": "",
+      "Description": ""
+    },
+    {
+      "Command": "open",
+      "Target": "https://cadunico.dataprev.gov.br/portal/#/mural",
+      "Value": "",
+      "Description": ""
+    },
+    {
+      "Command": "end",
+      "Target": "",
+      "Value": "",
+      "Description": ""
+    },
+    {
+      "Command": "end",
+      "Target": "",
+      "Value": "",
+      "Description": ""
+    },
+    {
+      "Command": "comment",
+      "Target": "if // ${!URL} == \"https://cadunico.dataprev.gov.br/portal/#/acessoNegado\"",
+      "Value": "",
+      "Description": ""
+    },
+    {
+      "Command": "comment",
+      "Target": "if // ${!URL} == \"https://cadunico.dataprev.gov.br/portal/#/acessoNegado\"",
+      "Value": "",
+      "Description": ""
+    },
+    {
+      "Command": "comment",
+      "Target": "open // https://cadunico.dataprev.gov.br/portal/#/mural",
+      "Value": "",
+      "Description": ""
+    }
+  ]
+}
